@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Do You Love Me?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: 'Pacifico', cursive;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 60px;
+      color: #fff;
+      text-shadow: 2px 2px 10px #ff69b4;
+      margin-top: 60px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    button {
+      padding: 15px 40px;
+      border: blueviolet;
+      border-radius: 50px;
+      font-size: 24px;
+      color: white;
+      background: linear-gradient(to right, #ff6a88, #ff99ac);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+    }
+
+    /* NO button shake animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    button#no:hover {
+      animation: shake 0.3s infinite;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      transform: rotate(45deg);
+      animation: float 5s linear infinite;
+      pointer-events: none;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .anime-popup {
+      position: fixed;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 1s ease-in-out;
+      z-index: 999;
+    }
+
+    .anime-popup img {
+      width: 330px;
+      border-radius: 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .speech-bubble {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 25px;
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #ff5e94;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, 50px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: fall 5s ease-in infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Do you love me?</h2>
+  <div class="buttons">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div class="anime-popup" id="animePopup">
+    <div class="speech-bubble">Aww, I love you too! 💖</div>
+    <img src="dazai.jpg" alt="Smile"/>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const popup = document.getElementById('animePopup');
+
+    yesBtn.addEventListener('click', () => {
+      popup.style.display = 'flex';
+
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = `${Math.random() * 100}vw`;
+        heart.style.top = `${window.innerHeight}px`;
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 300);
+
+      const confettiContainer = document.createElement('div');
+      document.body.appendChild(confettiContainer);
+
+      function createConfetti() {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = `${Math.random() * 100}vw`;
+        confetti.style.animationDuration = `${Math.random() * 2 + 3}s`;
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        confettiContainer.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+
+      setInterval(createConfetti, 200);
+    });
+
+    // NO button hover only moves around, no fade-out
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.style.position = 'absolute';
+      const x = Math.floor(Math.random() * (window.innerWidth - 150));
+      const y = Math.floor(Math.random() * (window.innerHeight - 150));
+      const offsetX = (Math.random() - 0.5) * 300;
+      const offsetY = (Math.random() - 0.5) * 300;
+      noBtn.style.left = `${Math.min(Math.max(x + offsetX, 0), window.innerWidth - 150)}px`;
+      noBtn.style.top = `${Math.min(Math.max(y + offsetY, 0), window.innerHeight - 150)}px`;
+    });
+  </script>
+
+</body>
+</html>
